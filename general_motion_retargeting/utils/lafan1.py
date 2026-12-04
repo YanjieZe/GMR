@@ -35,6 +35,11 @@ def load_bvh_file(bvh_file, format="lafan1"):
         elif format == "nokov":
             result["LeftFootMod"] = [result["LeftFoot"][0], result["LeftToeBase"][1]]
             result["RightFootMod"] = [result["RightFoot"][0], result["RightToeBase"][1]]
+        elif format == "noitom":
+            # Noitom Axis skeletons have no toe joint: the foot bone already
+            # points from the ankle to the toe, so use its pose directly.
+            result["LeftFootMod"] = [result["LeftFoot"][0], result["LeftFoot"][1]]
+            result["RightFootMod"] = [result["RightFoot"][0], result["RightFoot"][1]]
         else:
             raise ValueError(f"Invalid format: {format}")
 

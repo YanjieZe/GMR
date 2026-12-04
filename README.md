@@ -341,7 +341,7 @@ uv run scripts/gvhmr_to_robot.py --gvhmr_pred_file <path_to_hmr4d_results.pt> --
 
 
 
-## Retargeting from BVH (LAFAN1, Nokov) to Robot
+## Retargeting from BVH (LAFAN1, Nokov, Noitom) to Robot
 
 Retarget a single motion:
 
@@ -352,7 +352,8 @@ uv run scripts/bvh_to_robot.py --bvh_file <path_to_bvh_data> --robot <path_to_ro
 
 By default you should see the visualization of the retargeted robot motion in a mujoco window. 
 - `--rate_limit` is used to limit the rate of the retargeted robot motion to keep the same as the human motion. If you want it as fast as possible, remove `--rate_limit`.
-- `--format` is used to specify the format of the BVH data. Supported formats are `lafan1` and `nokov`.
+- `--format` is used to specify the format of the BVH data. Supported formats are `lafan1`, `nokov` and `noitom`.
+- `--format noitom` reads BVH files exported from [Noitom](https://www.noitom.com/) Axis Studio or Axis Neuron (Perception Neuron suits) in centimetres, with the Y axis up and the T-pose as the zero pose, as in Noitom's own skeleton files. Both the Axis Studio skeleton (`Spine`..`Spine2`, `Neck1`) and the Axis Neuron skeleton (`Spine`..`Spine3`) work, with or without per-joint displacement channels. It currently retargets to `unitree_g1`.
 
 
 Retarget a folder of motions:
