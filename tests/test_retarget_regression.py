@@ -75,6 +75,19 @@ def test_qpos_is_sane(robot: str, synthetic_frames: Sequence[Frame]) -> None:
 
 
 @pytest.mark.parametrize("robot", ROBOTS)
+def test_ground_offset_after_alignment(
+    robot: str, synthetic_frames: Sequence[Frame]
+) -> None:
+    retargeter = GeneralMotionRetargeting("smplx", robot, verbose=False)
+    feet = ("left_foot", "right_foot")
+    for offset, expected_height in [(0.0, 0.10), (0.04, 0.06), (-0.04, 0.14)]:
+        retargeter.set_ground_offset(offset)
+        retargeter.update_targets(dict(synthetic_frames[1]), offset_to_ground=True)
+        lowest = min(retargeter.scaled_human_data[foot][0][2] for foot in feet)
+        assert lowest == pytest.approx(expected_height)
+
+
+@pytest.mark.parametrize("robot", ROBOTS)
 def test_required_tasks_converge(robot: str, synthetic_frames: Sequence[Frame]) -> None:
     """Check that pelvis and foot position tasks converge in both IK stages."""
     retargeter = GeneralMotionRetargeting("smplx", robot, verbose=False)
