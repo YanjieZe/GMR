@@ -159,9 +159,9 @@ class GeneralMotionRetargeting:
         human_data = self.offset_human_data(
             human_data, self.pos_offsets1, self.rot_offsets1
         )
-        human_data = self.apply_ground_offset(human_data)
         if offset_to_ground:
             human_data = self.offset_human_data_to_ground(human_data)
+        human_data = self.apply_ground_offset(human_data)
         self.scaled_human_data = human_data
 
         if self.use_ik_match_table1:
@@ -344,6 +344,7 @@ class GeneralMotionRetargeting:
         return offset_human_data
 
     def set_ground_offset(self, ground_offset):
+        """Lower targets by this many meters after optional ground alignment."""
         self.ground_offset = ground_offset
 
     def apply_ground_offset(self, human_data):
