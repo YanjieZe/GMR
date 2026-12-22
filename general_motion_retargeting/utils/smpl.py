@@ -177,6 +177,9 @@ def get_smplx_data_offline_fast(smplx_data, body_model, smplx_output, tgt_fps=30
         "Spine": (position, orientation),
         ...
     }
+
+    No upsampling is performed. When the target rate is at least the source
+    rate, return the unchanged frames with the source FPS.
     """
     src_fps = smplx_data["mocap_frame_rate"].item()
     frame_skip = int(src_fps / tgt_fps)
@@ -236,7 +239,7 @@ def get_smplx_data_offline_fast(smplx_data, body_model, smplx_output, tgt_fps=30
 
         aligned_fps = len(global_orient) / num_frames * src_fps
     else:
-        aligned_fps = tgt_fps
+        aligned_fps = src_fps
 
     smplx_data_frames = []
     for curr_frame in range(len(global_orient)):
@@ -268,6 +271,9 @@ def get_gvhmr_data_offline_fast(smplx_data, body_model, smplx_output, tgt_fps=30
         "Spine": (position, orientation),
         ...
     }
+
+    No upsampling is performed. When the target rate is at least the source
+    rate, return the unchanged frames with the source FPS.
     """
     src_fps = smplx_data["mocap_frame_rate"].item()
     frame_skip = int(src_fps / tgt_fps)
@@ -327,7 +333,7 @@ def get_gvhmr_data_offline_fast(smplx_data, body_model, smplx_output, tgt_fps=30
 
         aligned_fps = len(global_orient) / num_frames * src_fps
     else:
-        aligned_fps = tgt_fps
+        aligned_fps = src_fps
 
     smplx_data_frames = []
     for curr_frame in range(len(global_orient)):
