@@ -131,8 +131,9 @@ Quality of GMR and of Unitree's retarget on the same 34 sequences (median over s
 | Largest joint step in one frame | 0.94 rad | 0.60 rad |
 
 As in the paper, Unitree's motions are smoother and have no waist jumps. GMR's feet are about 2 cm above the ground most
-of the time and go below it for short moments; nothing is near the 60 cm the paper reports for PHC. Issue #192 reports the
-same 2 cm.
+of the time and go below it for short moments; nothing is near the 60 cm the paper reports for PHC. A comment in issue #192
+reports the same 2 cm. It also reports a foot slip of 38 cm/s for a 10 s clip of `walk1_subject1`, against 1.7 cm/s here. Our
+measure only counts moments when the human ankle is almost still (below 0.15 m/s); we did not compare the two definitions.
 
 The second stage alone (without the first) gives nearly the same key-body error on `dance2_subject4` (95.9 against
 95.5 mm) but 66 waist jumps instead of 27, in line with the paper's reason for two stages.
@@ -183,3 +184,23 @@ Add `-e NVIDIA_VISIBLE_DEVICES=void` if the default Docker runtime is nvidia.
 Computed again from the 34 saved motions with separate code: best window of Fig. 3(c) at frame 5715 (RMSE 0.0208 and 0.0082 rad, correlation 0.995 and
 0.996, next best window 0.135 rad), 288 waist jumps in 236,662 frames, no joint outside its limits. The criterion file is older than the
 runs. `partial` is correct: the paper's tables are results of trained policies and were not tested.
+
+## Test of this branch
+
+26 December 2026, from a fresh clone of this branch (upstream `master` was still `25f56db`), `--cpus=3 --memory=24g`, no GPU:
+
+- `docker build` works; the quick demo ends with `RESULT: PASS`.
+- `docker/fetch_lafan1.sh` checked and unpacked the archive that was already on disk (it was not downloaded again), and fetched
+  one missing CSV file.
+- `lafan1`: `RESULT: PASS`, with the values of the table above. The joint values of all 34 sequences are identical to those of
+  the first replication. The speed was lower, 170-226 FPS, on the shared computer.
+- The Python files were formatted with ruff and the settings of this repository after the first replication; the image was built again
+  after that.
+
+Extra tests for the differences above, in temporary copies of the scripts:
+
+- With only the packages of `uv.lock`, the Xsens loader stops at PyQt6. After the `pip install` line of the README it stops at
+  matplotlib, and after `pip install matplotlib` it loads the bundled clip. With `OffsetManager` and `channel_names` in their own file it
+  needs neither package.
+- `bvh_to_robot.py` with the two `qpos_list.append` lines above `if args.loop:` saves 60 of 60 frames; the first 59 are identical.
+- `bvh_to_robot_dataset.py` runs on the CPU if `device` falls back to `"cpu"`; its joint values agree with the single-motion script.
