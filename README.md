@@ -333,10 +333,11 @@ python tools/demo/demo.py --video=docs/example_video/tennis.mp4 -s
 
 Then you should obtain the saved human pose data in `GVHMR/outputs/demo/tennis/hmr4d_results.pt`.
 
-Then, run the command below to retarget the extracted human pose data to your robot:
+From the GMR repository root, replace the quoted path below with the path to your GVHMR output.
+Keep the quotes for paths with spaces. The shell treats `<` and `>` as redirection operators, so leave them out.
 
 ```bash
-uv run scripts/gvhmr_to_robot.py --gvhmr_pred_file <path_to_hmr4d_results.pt> --robot unitree_g1 --record_video
+uv run scripts/gvhmr_to_robot.py --gvhmr_pred_file "/path/to/GVHMR/outputs/demo/tennis/hmr4d_results.pt" --robot unitree_g1 --record_video
 ```
 
 

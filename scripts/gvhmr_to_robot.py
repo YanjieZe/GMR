@@ -19,10 +19,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--gvhmr_pred_file",
-        help="SMPLX motion file to load.",
-        type=str,
-        # required=True,
-        default="/home/yanjieze/projects/g1_wbc/GMR/GVHMR/outputs/demo/tennis/hmr4d_results.pt",
+        help="Path to the hmr4d_results.pt file produced by GVHMR.",
+        required=True,
     )
 
     parser.add_argument(
@@ -59,6 +57,10 @@ if __name__ == "__main__":
     )
 
     args = parser.parse_args()
+    if not pathlib.Path(args.gvhmr_pred_file).is_file():
+        parser.error(
+            f"--gvhmr_pred_file must be an existing file: {args.gvhmr_pred_file}"
+        )
 
     SMPLX_FOLDER = HERE / ".." / "assets" / "body_models"
 
